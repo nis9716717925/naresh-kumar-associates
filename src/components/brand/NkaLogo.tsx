@@ -8,6 +8,8 @@ type NkaLogoProps = {
   showText?: boolean;
   /** Use on dark backgrounds (footer) */
   inverted?: boolean;
+  practiceName?: string;
+  descriptor?: string;
 };
 
 /**
@@ -21,6 +23,8 @@ export function NkaLogo({
   className = "",
   showText = true,
   inverted = false,
+  practiceName = siteConfig.practiceName,
+  descriptor = siteConfig.professionalDescriptor,
 }: NkaLogoProps) {
   const content = (
     <span
@@ -34,14 +38,14 @@ export function NkaLogo({
               inverted ? "text-surface" : "text-primary"
             }`}
           >
-            {siteConfig.practiceName}
+            {practiceName}
           </span>
           <span
             className={`mt-0.5 block truncate type-label-sm uppercase tracking-widest ${
               inverted ? "text-secondary-fixed" : "text-secondary"
             }`}
           >
-            {siteConfig.professionalDescriptor}
+            {descriptor}
           </span>
         </span>
       )}
@@ -53,7 +57,7 @@ export function NkaLogo({
     <Link
       href={href}
       className="inline-flex max-w-full min-w-0 items-center transition-opacity hover:opacity-90"
-      aria-label={siteConfig.practiceName}
+      aria-label={practiceName}
     >
       {content}
     </Link>

@@ -1,4 +1,4 @@
-import { socialLinks, publicationFlags } from "@/lib/site";
+import { getLive } from "@/lib/live";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 
 const items = [
@@ -8,23 +8,11 @@ const items = [
   { key: "linkedin" as const, label: "LinkedIn", icon: "work" },
 ];
 
-export function SocialLinks({ className = "" }: { className?: string }) {
+export async function SocialLinks({ className = "" }: { className?: string }) {
+  const { socialLinks, publicationFlags } = await getLive();
   const configured = items.filter((i) => Boolean(socialLinks[i.key]));
 
-  if (!publicationFlags.socialUrlsConfirmed || configured.length === 0) {
-    return (
-      <div className={className}>
-        <p className="type-label-sm uppercase tracking-widest text-secondary">
-          Digital presence
-        </p>
-        <p className="mt-2 type-body-sm text-on-surface-variant">
-          Instagram, Facebook, Twitter/X, and LinkedIn profile URLs are
-          configurable via environment variables and will appear here once
-          confirmed. No profile URLs have been invented.
-        </p>
-      </div>
-    );
-  }
+  if (!publicationFlags.socialUrlsConfirmed || configured.length === 0) return null;
 
   return (
     <div className={className}>

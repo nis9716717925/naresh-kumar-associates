@@ -40,14 +40,8 @@ export function AssociateCard({ associate }: AssociateCardProps) {
             onError={() => setPhotoReady(false)}
           />
         ) : (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 text-center">
+          <div className="absolute inset-0 flex items-center justify-center">
             <MaterialIcon name="person" className="text-4xl text-outline" />
-            <span className="type-label-sm uppercase tracking-wider text-on-surface-variant">
-              Photo pending
-            </span>
-            <span className="max-w-[12rem] break-all type-body-sm text-outline">
-              Place client photo at {associate.imageSrc}
-            </span>
           </div>
         )}
       </div>

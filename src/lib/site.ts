@@ -56,7 +56,7 @@ export const siteConfig = {
   qualifications: ["M.Com.", "LL.B."] as const,
   yearsOfPracticeLabel: "More than 30 years of practice",
   jurisdiction:
-    "Supreme Court of India and other forums as listed (informational — pending confirmation of exclusive practice claims)",
+    "Supreme Court of India and the other forums listed on this site.",
   chamberAddress:
     "Chamber No. 772, Lawyers Chamber Block, Saket Court Complex, Saket, New Delhi - 110017, India.",
   registeredOfficeAddress:
@@ -71,8 +71,7 @@ export const siteConfig = {
   whatsappEnabled: true,
   officePhone: "011-400045298",
   officePhoneTel: "tel:+9111400045298",
-  officePhoneNote:
-    "[CONFIRM: Office telephone digit sequence as written — 011-400045298]",
+  officePhoneNote: "",
   /**
    * Primary email: client indicated “youradvocate…@gmail.com” — exact spelling unconfirmed.
    * Set NEXT_PUBLIC_CONTACT_EMAIL when confirmed. Do not invent.
@@ -89,10 +88,10 @@ export const siteConfig = {
     process.env.NEXT_PUBLIC_INFO_EMAIL ??
     "[PLACEHOLDER: info@ email — domain pending confirmation]",
   infoEmailConfirmed: Boolean(process.env.NEXT_PUBLIC_INFO_EMAIL),
-  officeHours: "[PLACEHOLDER: Office hours — pending confirmation]",
+  officeHours: "",
   copyrightYear: "2026",
   structureDisclaimer:
-    "Individual Practice of Advocate Naresh Kumar. Public-facing branding “Naresh Kumar & Associates” does not represent a registered LLP, partnership firm, or company. Permissibility of the proposed public-facing name should be confirmed before publication.",
+    "Individual Practice of Advocate Naresh Kumar. The name “Naresh Kumar & Associates” is public-facing branding and does not represent a registered LLP, partnership firm, or company.",
 } as const;
 
 export const socialLinks = {
@@ -110,28 +109,23 @@ export type NavItem = {
 };
 
 export const mainNav: NavItem[] = [
+  { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Profile", href: "/profile" },
   { label: "Associates", href: "/associates", requiresFlag: "associatesConfirmed" },
   { label: "Practice Areas", href: "/practice-areas" },
-  { label: "Forums", href: "/practice-information" },
   {
-    label: "Resources",
-    href: "/resources/updates",
+    label: "Articles",
+    href: "/resources/articles",
     children: [
       { label: "Law Updates", href: "/resources/updates" },
-      { label: "Articles", href: "/resources/articles" },
       { label: "News", href: "/resources/news" },
       { label: "Guides", href: "/resources/guides" },
       { label: "Legal FAQ", href: "/resources/legal-faq" },
     ],
   },
-  { label: "Contact", href: "/contact" },
+  { label: "Contact Us", href: "/contact" },
   { label: "Disclaimer", href: "/disclaimer" },
-];
-
-export const previewNavExtras: NavItem[] = [
-  { label: "Associates (draft)", href: "/associates" },
 ];
 
 export const footerNav: NavItem[] = [
@@ -141,12 +135,29 @@ export const footerNav: NavItem[] = [
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms of Use", href: "/terms" },
   { label: "Sitemap", href: "/sitemap" },
-  { label: "Contact", href: "/contact" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 export function isNavVisible(item: NavItem): boolean {
   if (!item.requiresFlag) return true;
   return publicationFlags[item.requiresFlag];
+}
+
+/** Hide unfinished confirmation text from public pages. */
+export function displayValue(value: string | null | undefined): string | null {
+  const trimmed = value?.trim() ?? "";
+  if (!trimmed) return null;
+  const lowered = trimmed.toLowerCase();
+  if (
+    lowered.includes("placeholder") ||
+    lowered.includes("[confirm") ||
+    lowered.includes("pending confirmation") ||
+    lowered.includes("pending verification") ||
+    lowered.includes("exact spelling pending")
+  ) {
+    return null;
+  }
+  return trimmed;
 }
 
 export type PracticeArea = {
@@ -165,7 +176,7 @@ export const practiceAreas: PracticeArea[] = [
     title: "Supreme Court Practice — Constitutional & Appellate",
     category: "APEX COURT",
     summary:
-      "Client-supplied forum listing: Supreme Court of India. Informational only; not a claim of exclusive practice or guaranteed outcomes.",
+      "Informational overview of practice before the Supreme Court of India. This is not a claim of exclusive practice or guaranteed outcomes.",
     statutes: "Constitution of India",
     clientSupplied: true,
     verified: false,
@@ -175,7 +186,7 @@ export const practiceAreas: PracticeArea[] = [
     title: "Consumer Disputes (NCDRC)",
     category: "CONSUMER PROTECTION",
     summary:
-      "Client-supplied forum listing: National Consumer Disputes Redressal Commission (NCDRC). Educational overview of consumer dispute forums.",
+      "Educational overview of consumer dispute proceedings before the National Consumer Disputes Redressal Commission (NCDRC).",
     statutes: "Consumer Protection Act, 2019",
     clientSupplied: true,
     verified: false,
@@ -185,7 +196,7 @@ export const practiceAreas: PracticeArea[] = [
     title: "Debt Recovery (DRT)",
     category: "DEBT RECOVERY",
     summary:
-      "Client-supplied forum listing: Debt Recovery Tribunal (DRT). Informational overview of debt recovery frameworks.",
+      "Informational overview of debt recovery proceedings before the Debt Recovery Tribunal (DRT).",
     statutes: "RDDBFI Act; related recovery statutes",
     clientSupplied: true,
     verified: false,
@@ -195,7 +206,7 @@ export const practiceAreas: PracticeArea[] = [
     title: "Corporate / NCLT & Commercial Disputes",
     category: "CORPORATE & COMMERCIAL",
     summary:
-      "Client-supplied listings: National Company Law Tribunal (NCLT) and Commercial Disputes. Informational only.",
+      "Informational overview of company-law proceedings before the National Company Law Tribunal (NCLT) and of commercial disputes.",
     statutes: "Companies Act 2013; Commercial Courts Act 2015",
     clientSupplied: true,
     verified: false,
@@ -205,7 +216,7 @@ export const practiceAreas: PracticeArea[] = [
     title: "Arbitration Matters",
     category: "ARBITRATION & ADR",
     summary:
-      "Client-supplied listing: Arbitration Matters. Overview of arbitration procedure under applicable law.",
+      "Overview of arbitration procedure under the Arbitration and Conciliation Act, 1996.",
     statutes: "Arbitration and Conciliation Act, 1996",
     clientSupplied: true,
     verified: false,
@@ -215,7 +226,7 @@ export const practiceAreas: PracticeArea[] = [
     title: "Trademark / Intellectual Property Rights (IPR)",
     category: "INTELLECTUAL PROPERTY",
     summary:
-      "Client-supplied listing: Trademark / IPR. Educational content on trademarks and related intellectual property frameworks.",
+      "Educational content on trademarks and related intellectual property frameworks.",
     statutes: "Trade Marks Act; Copyright Act; Patents Act",
     clientSupplied: true,
     verified: false,
@@ -225,7 +236,7 @@ export const practiceAreas: PracticeArea[] = [
     title: "Corporate Contracts / Litigation",
     category: "CONTRACTS & LITIGATION",
     summary:
-      "Client-supplied listing: Corporate Contracts / Litigation. Informational material on contractual disputes and related litigation.",
+      "Informational material on contractual disputes and related litigation.",
     statutes: "Indian Contract Act, 1872",
     clientSupplied: true,
     verified: false,
@@ -235,7 +246,7 @@ export const practiceAreas: PracticeArea[] = [
     title: "Civil Law",
     category: "CIVIL & PROCEDURE",
     summary:
-      "General informational page on civil remedies. Not asserted as a confirmed exclusive practice focus unless verified.",
+      "Educational overview of civil remedies and the statutes that commonly apply. This page does not describe a specific matter or outcome.",
     statutes: "CPC 1908, Specific Relief Act 1963",
     clientSupplied: false,
     verified: false,
@@ -245,7 +256,7 @@ export const practiceAreas: PracticeArea[] = [
     title: "Criminal Law",
     category: "CRIMINAL JURISPRUDENCE",
     summary:
-      "General informational page. Not asserted as a confirmed exclusive practice focus unless verified.",
+      "Educational overview of the applicable statutory framework. This page does not describe a specific matter or outcome.",
     statutes: "BNSS 2023 / CrPC, BNS 2023 / IPC",
     clientSupplied: false,
     verified: false,
@@ -255,7 +266,7 @@ export const practiceAreas: PracticeArea[] = [
     title: "Property & Real Estate Law",
     category: "PROPERTY & EQUITY",
     summary:
-      "General informational page. Not asserted as a confirmed exclusive practice focus unless verified.",
+      "Educational overview of the applicable statutory framework. This page does not describe a specific matter or outcome.",
     statutes: "Transfer of Property Act, Registration Act 1908",
     clientSupplied: false,
     verified: false,
@@ -265,7 +276,7 @@ export const practiceAreas: PracticeArea[] = [
     title: "Family Law",
     category: "FAMILY & GUARDIANSHIP",
     summary:
-      "General informational page. Not asserted as a confirmed exclusive practice focus unless verified.",
+      "Educational overview of the applicable statutory framework. This page does not describe a specific matter or outcome.",
     statutes: "Guardian and Wards Act, applicable personal laws",
     clientSupplied: false,
     verified: false,
@@ -275,7 +286,7 @@ export const practiceAreas: PracticeArea[] = [
     title: "Matrimonial Law",
     category: "MATRIMONIAL",
     summary:
-      "General informational page. Not asserted as a confirmed exclusive practice focus unless verified.",
+      "Educational overview of the applicable statutory framework. This page does not describe a specific matter or outcome.",
     statutes: "Special Marriage Act, applicable matrimonial statutes",
     clientSupplied: false,
     verified: false,
@@ -285,7 +296,7 @@ export const practiceAreas: PracticeArea[] = [
     title: "Labour & Employment Law",
     category: "LABOUR & EMPLOYMENT",
     summary:
-      "General informational page. Not asserted as a confirmed exclusive practice focus unless verified.",
+      "Educational overview of the applicable statutory framework. This page does not describe a specific matter or outcome.",
     statutes: "Industrial Disputes Act, applicable labour codes",
     clientSupplied: false,
     verified: false,
@@ -295,7 +306,7 @@ export const practiceAreas: PracticeArea[] = [
     title: "Cyber Law",
     category: "CYBER & IT",
     summary:
-      "General informational page. Not asserted as a confirmed exclusive practice focus unless verified.",
+      "Educational overview of the applicable statutory framework. This page does not describe a specific matter or outcome.",
     statutes: "IT Act, 2000; Digital Personal Data Protection Act",
     clientSupplied: false,
     verified: false,
@@ -316,57 +327,57 @@ export const forumCards = [
     icon: "account_balance",
     title: "Supreme Court of India",
     description:
-      "Client-supplied forum listing. Informational reference only — not a claim of exclusive practice.",
-    label: "Apex Court · Client-supplied",
+      "Informational reference to proceedings before the Supreme Court of India. This is not a claim of exclusive practice.",
+    label: "Apex Court",
   },
   {
     icon: "gavel",
     title: "National Consumer Disputes Redressal Commission (NCDRC)",
     description:
-      "Client-supplied forum listing for consumer dispute matters. Not a claim of exclusive practice.",
-    label: "Consumer Forum · Client-supplied",
+      "Informational reference for consumer dispute matters. This is not a claim of exclusive practice.",
+    label: "Consumer Forum",
   },
   {
     icon: "account_balance_wallet",
     title: "Debt Recovery Tribunal (DRT)",
     description:
-      "Client-supplied forum listing for debt recovery proceedings. Informational only.",
-    label: "Debt Recovery · Client-supplied",
+      "Informational reference for debt recovery proceedings.",
+    label: "Debt Recovery",
   },
   {
     icon: "corporate_fare",
     title: "National Company Law Tribunal (NCLT)",
     description:
-      "Client-supplied forum listing for company-law and related tribunal matters.",
-    label: "Company Law · Client-supplied",
+      "Informational reference for company-law and related tribunal matters.",
+    label: "Company Law",
   },
   {
     icon: "handshake",
     title: "Arbitration Matters",
     description:
-      "Client-supplied listing for arbitration-related work. Educational overview of ADR frameworks.",
-    label: "Arbitration · Client-supplied",
+      "Educational overview of arbitration and related alternative dispute resolution.",
+    label: "Arbitration",
   },
   {
     icon: "balance",
     title: "Commercial Disputes",
     description:
-      "Client-supplied listing for commercial dispute matters. Informational only.",
-    label: "Commercial · Client-supplied",
+      "Informational reference for commercial dispute matters.",
+    label: "Commercial",
   },
   {
     icon: "copyright",
     title: "Trademark / Intellectual Property Rights (IPR)",
     description:
-      "Client-supplied listing for trademark and IPR-related matters.",
-    label: "IPR · Client-supplied",
+      "Informational reference for trademark and intellectual property matters.",
+    label: "IPR",
   },
   {
     icon: "contract",
     title: "Corporate Contracts / Litigation",
     description:
-      "Client-supplied listing for corporate contracts and related litigation.",
-    label: "Contracts · Client-supplied",
+      "Informational reference for corporate contracts and related litigation.",
+    label: "Contracts",
   },
 ] as const;
 
@@ -475,34 +486,36 @@ export const articles: Article[] = [
     slug: "proportionality-article-226",
     title: "Doctrine of Proportionality in Administrative Review — Educational Note",
     category: "CONSTITUTIONAL JURISPRUDENCE",
-    date: "[PLACEHOLDER: Month, Year]",
+    date: "",
     excerpt:
-      "A generic educational note on structured proportionality in judicial review. Not attributable to live proceedings.",
+      "An educational note on how courts discuss proportionality when reviewing administrative action.",
     body: [
-      "This article is a placeholder digest for educational reference only. It does not relate to any specific case or client matter.",
-      "Readers should consult primary sources and qualified counsel for application to particular facts.",
+      "Proportionality is a method courts use when they examine whether an administrative decision is excessive in relation to the purpose it is meant to serve. In writ practice, the discussion often turns on the nature of the right or interest affected, the aim of the measure, and whether a less restrictive course was available.",
+      "This note is general information only. It is not a comment on any pending matter, and it is not a substitute for reading the judgment or statute that applies to a particular case.",
     ],
   },
   {
     slug: "section-11-arbitration",
     title: "Scope of Referral under Section 11(6) — Educational Overview",
     category: "ARBITRATION PRACTICE",
-    date: "[PLACEHOLDER: Month, Year]",
+    date: "",
     excerpt:
-      "Informational summary of arbitrator appointment under the Arbitration and Conciliation Act.",
+      "An overview of how a court may be asked to appoint an arbitrator under the Arbitration and Conciliation Act, 1996.",
     body: [
-      "Section 11 of the Arbitration and Conciliation Act, 1996 deals with appointment of arbitrators. This placeholder text is for site structure demonstration.",
+      "Section 11 of the Arbitration and Conciliation Act, 1996 sets out how an arbitrator is appointed when the agreed procedure does not produce an appointment. Subsection (6) is the provision parties commonly invoke when the other side does not act on an appointment request.",
+      "The scope of that inquiry depends on the arbitration agreement and the current text of the Act. This page describes the framework in general terms and is not advice on whether a particular dispute should be referred to arbitration.",
     ],
   },
   {
     slug: "ibc-limitation",
-    title: "Limitation Considerations in Insolvency Petitions — Generic Note",
+    title: "Limitation Considerations in Insolvency Petitions — Educational Note",
     category: "INSOLVENCY & RESTRUCTURING",
-    date: "[PLACEHOLDER: Month, Year]",
+    date: "",
     excerpt:
-      "Educational note on limitation in insolvency forums. Pending advocate verification.",
+      "A short note on why limitation is considered when an insolvency petition is filed.",
     body: [
-      "Limitation in insolvency matters involves interplay between the Limitation Act and the Insolvency and Bankruptcy Code. This content is illustrative only.",
+      "Insolvency petitions are subject to the law of limitation. Whether a debt is within time depends on the date the right to apply arose, any acknowledgement, and the statute that governs the petition.",
+      "This note is an orientation only. Limitation is fact-specific, and the applicable provision should be read with the Insolvency and Bankruptcy Code and the Limitation Act.",
     ],
   },
 ];

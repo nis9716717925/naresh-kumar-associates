@@ -1,6 +1,10 @@
-import { siteConfig } from "@/lib/site";
-
-export function ComplianceBar() {
+export function ComplianceBar({
+  advocateName,
+  practiceName,
+}: {
+  advocateName: string;
+  practiceName: string;
+}) {
   return (
     <aside className="w-full border-b border-outline/20 bg-primary px-4 py-2 sm:px-6">
       <div className="container-site flex flex-col items-start gap-1.5 text-xs tracking-wider sm:items-center sm:justify-between md:flex-row md:gap-2">
@@ -18,12 +22,12 @@ export function ComplianceBar() {
           <span className="max-w-full truncate">
             Principal:{" "}
             <strong className="font-semibold text-surface">
-              {siteConfig.advocateName}
+              {advocateName}
             </strong>
           </span>
           <span className="hidden text-outline md:inline">|</span>
           <span className="hidden break-words md:inline">
-            {siteConfig.practiceName}
+            {practiceName}
           </span>
         </div>
       </div>

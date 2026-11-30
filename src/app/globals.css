@@ -150,6 +150,12 @@ a .material-symbols-outlined {
   line-height: 1;
 }
 
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 .container-site {
   width: 100%;
   max-width: 1140px;

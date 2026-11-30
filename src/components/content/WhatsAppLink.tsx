@@ -1,4 +1,4 @@
-import { siteConfig } from "@/lib/site";
+import { getLive } from "@/lib/live";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 
 type WhatsAppLinkProps = {
@@ -7,10 +7,11 @@ type WhatsAppLinkProps = {
   variant?: "button" | "row";
 };
 
-export function WhatsAppLink({
+export async function WhatsAppLink({
   className = "",
   variant = "button",
 }: WhatsAppLinkProps) {
+  const { siteConfig } = await getLive();
   if (!siteConfig.whatsappEnabled || !siteConfig.whatsappUrl) return null;
 
   if (variant === "row") {

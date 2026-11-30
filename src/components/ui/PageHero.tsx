@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
 
 type PageHeroProps = {
@@ -9,9 +8,6 @@ type PageHeroProps = {
   withImage?: boolean;
   compact?: boolean;
 };
-
-const HERO_IMAGE =
-  "https://lh3.googleusercontent.com/aida/ALJJyrDC5gzsCKFsOe32x4zHiBKCcrGumpcWtp731A8Xu4Aw-wD-UUzhsi_CMZXw3PuxDia7KdqQj8fz55zAklt2YrIS38j22pOpA6OlIQEPP-ubj2s98qG7Qlqe2q29C9w5Ghu0W5MABXzinBzaEJmu29Xbi5ZumrTHfCMFHwOH4NXXau6OFZaUf3wGP9i66svxwU1v3TxWQ0ooJz38_i7GCOb9RRspndY_ZxCXC_U_FoBwu5ffaptzKwOAGa8";
 
 export function PageHero({
   eyebrow,
@@ -24,17 +20,8 @@ export function PageHero({
   if (withImage) {
     return (
       <section className="relative flex min-h-[360px] w-full items-center overflow-hidden border-b border-outline-variant/30 bg-primary sm:min-h-[420px] lg:min-h-[520px]">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src={HERO_IMAGE}
-            alt=""
-            fill
-            priority
-            className="scale-[1.02] object-cover object-center brightness-[0.45] contrast-[1.1]"
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/85 to-primary/75 mix-blend-multiply" />
-          <div className="absolute inset-0 bg-primary/40" />
+        <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,#1a2744_0%,#04122e_58%)]" aria-hidden>
+          <div className="absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l from-[#8b7355]/25 to-transparent" />
         </div>
         <div className="container-site relative z-10 py-10 sm:py-14 lg:py-16">
           <HeroContent

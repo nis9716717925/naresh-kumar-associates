@@ -4,9 +4,6 @@ import {
   Public_Sans,
   Source_Sans_3,
 } from "next/font/google";
-import { ComplianceBar } from "@/components/layout/ComplianceBar";
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { SiteHeader } from "@/components/layout/SiteHeader";
 import { createPageMetadata } from "@/lib/metadata";
 import "./globals.css";
 
@@ -48,10 +45,7 @@ export default function RootLayout({
         />
       </head>
       <body className="flex min-h-full flex-col bg-background text-on-surface">
-        <ComplianceBar />
-        <SiteHeader />
-        <main className="flex-1">{children}</main>
-        <SiteFooter />
+        {children}
       </body>
     </html>
   );

@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
-import { publicationFlags, siteConfig } from "@/lib/site";
+import { getLive } from "@/lib/live";
 
-export default function robots(): MetadataRoute.Robots {
-  const disallow = ["/contact/success"];
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const { publicationFlags, siteConfig } = await getLive();
+  const disallow = ["/contact/success", "/admin"];
   if (!publicationFlags.associatesConfirmed) {
     disallow.push("/associates");
   }
