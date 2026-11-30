@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { ProseSection } from "@/components/content/ProseSection";
 import { Button } from "@/components/ui/Button";
 import { PageHero } from "@/components/ui/PageHero";
@@ -8,6 +9,11 @@ import { createPageMetadata } from "@/lib/metadata";
 import { getLive } from "@/lib/live";
 
 type Props = { params: Promise<{ slug: string }> };
+
+export async function generateStaticParams() {
+  const { practiceAreas } = await getLive();
+  return practiceAreas.map((area) => ({ slug: area.slug }));
+}
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
@@ -21,7 +27,15 @@ export async function generateMetadata({ params }: Props) {
   );
 }
 
-export default async function PracticeAreaDetailPage({ params }: Props) {
+export default function PracticeAreaDetailPage({ params }: Props) {
+  return (
+    <Suspense fallback={null}>
+      <PracticeAreaBody params={params} />
+    </Suspense>
+  );
+}
+
+async function PracticeAreaBody({ params }: Props) {
   const { slug } = await params;
   const { practiceAreas } = await getLive();
   const area = practiceAreas.find((item) => item.slug === slug);
