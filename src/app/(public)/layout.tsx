@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { WhatsAppFloat } from "@/components/content/WhatsAppFloat";
 import { InquirySection } from "@/components/forms/InquirySection";
 import { ComplianceBar } from "@/components/layout/ComplianceBar";
@@ -18,11 +19,17 @@ export default async function PublicLayout({
         advocateName={live.siteConfig.advocateName}
         practiceName={live.siteConfig.practiceName}
       />
-      <SiteHeader
-        showAssociates={live.publicationFlags.associatesConfirmed}
-        practiceName={live.siteConfig.practiceName}
-        descriptor={live.siteConfig.professionalDescriptor}
-      />
+      <Suspense
+        fallback={
+          <div className="h-[4.5rem] border-b border-outline-variant/30 bg-surface" />
+        }
+      >
+        <SiteHeader
+          showAssociates={live.publicationFlags.associatesConfirmed}
+          practiceName={live.siteConfig.practiceName}
+          descriptor={live.siteConfig.professionalDescriptor}
+        />
+      </Suspense>
       <main className="flex-1">{children}</main>
       <InquirySection />
       <SiteFooter />
