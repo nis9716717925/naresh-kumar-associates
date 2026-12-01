@@ -24,8 +24,7 @@ export default async function ContactPage() {
         description="Administrative communications and procedural enquiries. Use the inquiry form on this page. Do not send confidential litigation strategy through the form."
       />
       <Section>
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="space-y-5 sm:space-y-6 lg:col-span-7">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <ContactRow
               icon="person"
               title="Advocate"
@@ -74,7 +73,9 @@ export default async function ContactPage() {
               label={siteConfig.officePhone}
               note={displayValue(siteConfig.officePhoneNote) ?? undefined}
             />
-            <WhatsAppLink variant="row" />
+            <div className="sm:col-span-2">
+              <WhatsAppLink variant="row" />
+            </div>
             {displayValue(siteConfig.officeHours) && (
               <ContactRow
                 icon="schedule"
@@ -82,19 +83,22 @@ export default async function ContactPage() {
                 text={siteConfig.officeHours}
               />
             )}
-            <SocialLinks />
-            <MapNote address={siteConfig.chamberAddress} />
-          </div>
-          <div className="min-w-0 lg:col-span-5">
-            <MapNoteBox>
-              <strong className="mb-1 block type-label-sm uppercase text-primary">
-                Inquiry
-              </strong>
-              Use the inquiry form at the bottom of this page. Include a phone
-              number with country code so the chamber can respond. A preferred
-              description is optional.
-            </MapNoteBox>
-          </div>
+            <div className="sm:col-span-2">
+              <SocialLinks />
+            </div>
+            <div className="sm:col-span-2">
+              <MapNote address={siteConfig.chamberAddress} />
+            </div>
+            <div className="sm:col-span-2">
+              <MapNoteBox>
+                <strong className="mb-1 block type-label-sm uppercase text-primary">
+                  Inquiry
+                </strong>
+                Use the inquiry form at the bottom of this page. Include a phone
+                number with country code so the chamber can respond. A preferred
+                description is optional.
+              </MapNoteBox>
+            </div>
         </div>
       </Section>
     </>
@@ -111,7 +115,7 @@ function ContactRow({
   text: string;
 }) {
   return (
-    <div className="flex items-start gap-3 sm:gap-4">
+    <div className="flex h-full items-start gap-3 rounded border border-outline-variant/30 bg-surface-container-lowest p-4">
       <MaterialIcon name={icon} className="mt-1 shrink-0 text-secondary" />
       <div className="min-w-0">
         <h3 className="type-headline-sm text-primary">{title}</h3>
@@ -131,7 +135,7 @@ function EmailRow({
   confirmed: boolean;
 }) {
   return (
-    <div className="flex items-start gap-3 sm:gap-4">
+    <div className="flex h-full items-start gap-3 rounded border border-outline-variant/30 bg-surface-container-lowest p-4">
       <MaterialIcon name="mail" className="mt-1 shrink-0 text-secondary" />
       <div className="min-w-0">
         <h3 className="type-headline-sm text-primary">{title}</h3>
@@ -166,7 +170,7 @@ function ContactLinkRow({
   note?: string;
 }) {
   return (
-    <div className="flex items-start gap-3 sm:gap-4">
+    <div className="flex h-full items-start gap-3 rounded border border-outline-variant/30 bg-surface-container-lowest p-4">
       <MaterialIcon name={icon} className="mt-1 shrink-0 text-secondary" />
       <div className="min-w-0">
         <h3 className="type-headline-sm text-primary">{title}</h3>

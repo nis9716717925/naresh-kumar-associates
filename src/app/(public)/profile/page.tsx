@@ -1,3 +1,4 @@
+import { AdvocatePortrait } from "@/components/content/AdvocatePortrait";
 import { ProseSection } from "@/components/content/ProseSection";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
@@ -37,6 +38,10 @@ function ProfileGrid({
     { label: "Public branding", value: siteConfig.practiceName },
     { label: "Name", value: siteConfig.advocateName },
     { label: "Designation", value: siteConfig.principalTitle },
+    {
+      label: "Role",
+      value: `${siteConfig.proprietorLabel}, ${siteConfig.practiceName}`,
+    },
     { label: "Bar Council enrolment", value: siteConfig.barEnrolment },
     { label: "Bar Council", value: siteConfig.barCouncil },
     {
@@ -74,13 +79,21 @@ function ProfileGrid({
   ];
 
   return (
-    <div className="grid gap-8 lg:grid-cols-3">
-      <div className="lg:col-span-2">
+    <div className="grid items-start gap-6 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-10">
+      <AdvocatePortrait className="mx-auto w-full max-w-xs sm:max-w-sm lg:sticky lg:top-24 lg:mx-0 lg:max-w-none" />
+      <div className="grid gap-4">
+        <div className="rounded border border-outline-variant/40 bg-surface-container-low p-5 sm:p-6">
+        <h2 className="mb-2 type-headline-sm text-primary">Publication note</h2>
+        <p className="type-body-sm text-on-surface-variant">
+          Enrolment and association particulars are published as informational
+          standing. No awards, case results, or promotional claims are published.
+        </p>
+        </div>
         <ProseSection title="Registry particulars">
-          <p className="mb-6 type-body-sm text-on-surface-variant">
-            {siteConfig.structureDisclaimer}
-          </p>
-          <dl className="space-y-4">
+        <p className="type-body-sm text-on-surface-variant">
+          {siteConfig.structureDisclaimer}
+        </p>
+        <dl className="grid gap-x-8 sm:grid-cols-2">
             {rows.map((row) => (
               <div
                 key={row.label}
@@ -105,13 +118,6 @@ function ProfileGrid({
             ))}
           </dl>
         </ProseSection>
-      </div>
-      <div className="rounded border border-outline-variant/40 bg-surface-container-low p-6">
-        <h2 className="mb-3 type-headline-sm text-primary">Publication note</h2>
-        <p className="mb-4 type-body-sm text-on-surface-variant">
-          Enrolment and association particulars are published as informational
-          standing. No awards, case results, or promotional claims are published.
-        </p>
       </div>
     </div>
   );

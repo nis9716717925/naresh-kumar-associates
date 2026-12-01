@@ -8,7 +8,7 @@ export function ProseSection({
   children: ReactNode;
 }) {
   return (
-    <div className="rounded border border-outline-variant/40 bg-surface-container-lowest p-8">
+    <div className="rounded border border-outline-variant/40 bg-surface-container-lowest p-5 sm:p-6 lg:p-7">
       {title && (
         <h2 className="mb-4 type-headline-sm text-primary">{title}</h2>
       )}

@@ -24,7 +24,7 @@ export default async function LegalGuidesPage() {
           {guides.map((guide) => (
             <li
               key={guide.id}
-              className="rounded border border-outline-variant/40 bg-surface-container-lowest p-6"
+              className="rounded border border-outline-variant/40 bg-surface-container-lowest p-5 sm:p-6"
             >
               <h2 className="mb-2 type-headline-sm text-primary">{guide.title}</h2>
               <Link href={guide.href} className="type-label-md text-primary hover:text-secondary">

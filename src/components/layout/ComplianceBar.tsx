@@ -6,7 +6,7 @@ export function ComplianceBar({
   practiceName: string;
 }) {
   return (
-    <aside className="w-full border-b border-outline/20 bg-primary px-4 py-2 sm:px-6">
+    <aside className="w-full border-b border-outline/20 bg-primary py-2">
       <div className="container-site flex flex-col items-start gap-1.5 text-xs tracking-wider sm:items-center sm:justify-between md:flex-row md:gap-2">
         <div className="flex max-w-full items-start gap-2 type-label-sm text-secondary-fixed sm:items-center">
           <span className="mt-1 inline-block h-2 w-2 shrink-0 rounded-full bg-secondary-fixed sm:mt-0" />

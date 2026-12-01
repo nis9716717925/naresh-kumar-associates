@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AdvocatePortrait } from "@/components/content/AdvocatePortrait";
 import { BciDisclaimerBox } from "@/components/content/BciDisclaimerBox";
 import { WhatsAppLink } from "@/components/content/WhatsAppLink";
 import { Button } from "@/components/ui/Button";
@@ -29,8 +30,16 @@ export default async function HomePage() {
         eyebrow="Regulated informational portal under Rule 36"
         title={`${siteConfig.practiceName}`}
         description={`${siteConfig.professionalDescriptor} · ${siteConfig.practiceStructure}. ${siteConfig.yearsOfPracticeLabel}. Informational material regarding litigation forums and professional standing. This portal does not solicit work.`}
+        media={
+          <AdvocatePortrait
+            tone="light"
+            priority
+            className="order-first mx-auto w-full max-w-60 sm:max-w-72 lg:order-none lg:mx-0 lg:max-w-none"
+            sizes="(min-width: 1024px) 288px, 256px"
+          />
+        }
       >
-        <div className="mb-8 flex flex-col gap-3 sm:mb-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
           <Button href="/practice-areas" variant="surface" className="w-full sm:w-auto">
             Review Practice Focus
           </Button>
@@ -38,11 +47,11 @@ export default async function HomePage() {
             Chamber Overview
           </Button>
         </div>
-        <div className="flex flex-col gap-3 border-t border-outline/30 pt-5 type-body-sm text-surface-container-high/80 sm:pt-6">
+        <div className="flex flex-col gap-2.5 border-t border-outline/30 pt-5 type-body-sm text-surface-container-high/80 sm:flex-row sm:flex-wrap sm:gap-x-8 sm:gap-y-2">
           <span className="flex min-w-0 items-start gap-1.5">
             <MaterialIcon name="verified" className="mt-0.5 shrink-0 text-base text-secondary-fixed" />
             <span className="min-w-0 break-words leading-snug">
-              {siteConfig.principalTitle}:{" "}
+              {siteConfig.principalTitle} and {siteConfig.proprietorLabel.toLowerCase()}:{" "}
               <strong className="font-medium text-surface">
                 {siteConfig.advocateName}
               </strong>
@@ -75,11 +84,11 @@ export default async function HomePage() {
         title="Forums & Practice Focus"
         description="Informational references to the forums and practice areas described on this site. These listings are not claims of exclusive practice, specialisation, or guaranteed outcomes."
       >
-        <div className="mb-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
           {forumCards.map((card) => (
             <div
               key={card.title}
-              className="flex flex-col justify-between rounded border border-outline-variant/40 bg-surface-container-lowest p-6 transition-colors hover:border-secondary/40"
+              className="flex h-full flex-col justify-between rounded border border-outline-variant/40 bg-surface-container-lowest p-5 transition-colors hover:border-secondary/40"
             >
               <div>
                 <div className="mb-5 flex h-10 w-10 items-center justify-center rounded bg-surface-container-low text-primary">
@@ -96,8 +105,8 @@ export default async function HomePage() {
             </div>
           ))}
         </div>
-        <div className="flex flex-col items-center justify-between gap-4 rounded border border-outline-variant/40 bg-surface-container-low p-6 sm:flex-row">
-          <div className="flex items-center gap-4">
+        <div className="rounded border border-outline-variant/40 bg-surface-container-low p-5">
+          <div className="flex items-start gap-4">
             <MaterialIcon name="shield" className="text-2xl text-secondary" />
             <div>
               <h4 className="type-headline-sm text-primary">Professional standing</h4>
@@ -111,23 +120,17 @@ export default async function HomePage() {
 
       <Section
         id="practice-areas"
-        className="border-y border-outline-variant/30 bg-surface-container-low py-12 sm:py-16 lg:py-20"
+        className="border-y border-outline-variant/30 bg-surface-container-low py-10 sm:py-12 lg:py-14"
         eyebrow="Subject Matter Compendium"
         title="Fields of Legal Practice"
         description="Informational overviews of the practice areas described on this site."
         containerClassName=""
       >
-        <div className="mb-8 flex flex-col justify-between md:flex-row md:items-end">
-          <p className="max-w-md type-body-sm text-on-surface-variant md:mt-0">
-            Select an area to read an informational overview of the applicable
-            statutory framework.
-          </p>
-        </div>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {featuredAreas.map((area, index) => (
             <article
               key={area.slug}
-              className="flex flex-col justify-between rounded border border-outline-variant/40 bg-surface-container-lowest p-5 sm:p-8"
+              className="flex h-full flex-col justify-between rounded border border-outline-variant/40 bg-surface-container-lowest p-5 sm:p-6"
             >
               <div>
                 <span className="mb-3 block type-label-sm tracking-wider text-secondary">
@@ -152,7 +155,7 @@ export default async function HomePage() {
             </article>
           ))}
         </div>
-        <div className="mt-10 text-center">
+        <div className="mt-6 text-center">
           <Link
             href="/practice-areas"
             className="inline-flex items-center type-label-md text-primary transition-colors hover:text-secondary"
@@ -166,14 +169,9 @@ export default async function HomePage() {
       <Section
         eyebrow="Standing & Pedigree"
         title="Academic Background & Professional Standing"
-        containerClassName="text-center"
+        description="Academic qualifications, enrolment, and professional standing."
       >
-        <div className="mx-auto mb-8 max-w-xl text-center sm:mb-12 lg:mb-16">
-          <p className="type-body-md text-on-surface-variant">
-            Academic qualifications, enrolment, and professional standing.
-          </p>
-        </div>
-        <div className="grid grid-cols-1 gap-5 text-left sm:gap-8 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {[
             {
               icon: "school",
@@ -201,15 +199,15 @@ export default async function HomePage() {
           ].map((pillar) => (
             <div
               key={pillar.title}
-              className="rounded border border-outline-variant/40 bg-surface-container-lowest p-5 sm:p-8"
+              className="flex h-full flex-col rounded border border-outline-variant/40 bg-surface-container-lowest p-5 sm:p-6"
             >
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded bg-surface-container-low text-primary sm:mb-6">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded bg-surface-container-low text-primary">
                 <MaterialIcon name={pillar.icon} className="text-2xl" />
               </div>
               <h3 className="mb-4 type-headline-sm text-primary">{pillar.title}</h3>
-              <ul className="space-y-4 type-body-sm text-on-surface-variant">
+              <ul className="type-body-sm text-on-surface-variant">
                 {pillar.items.map((item) => (
-                  <li key={item} className="border-b border-outline-variant/20 pb-3 last:border-0">
+                  <li key={item} className="border-b border-outline-variant/20 py-2.5 last:border-0 last:pb-0">
                     {item}
                   </li>
                 ))}
@@ -217,7 +215,7 @@ export default async function HomePage() {
             </div>
           ))}
         </div>
-        <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:mt-10 sm:flex-row sm:items-center sm:gap-4">
+        <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
           <Button href="/qualifications" variant="ghost" className="w-full sm:w-auto">
             View qualifications
           </Button>
@@ -228,16 +226,16 @@ export default async function HomePage() {
       </Section>
 
       <Section
-        className="border-t border-outline-variant/30 bg-surface-container-low py-12 sm:py-16 lg:py-20"
+        className="border-t border-outline-variant/30 bg-surface-container-low py-10 sm:py-12 lg:py-14"
         eyebrow="Scholarly Papers"
         title="Legal Commentary & Case Notes"
         description="Educational notes on selected legal topics. Not legal advice."
       >
-        <div className="mb-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-3">
           {articles.map((article) => (
             <article
               key={article.slug}
-              className="flex flex-col justify-between rounded border border-outline-variant/40 bg-surface-container-lowest p-6"
+              className="flex h-full flex-col justify-between rounded border border-outline-variant/40 bg-surface-container-lowest p-5 sm:p-6"
             >
               <div>
                 <div className="mb-3 flex items-center justify-between text-xs text-on-surface-variant">
@@ -249,7 +247,7 @@ export default async function HomePage() {
                 <h3 className="mb-3 type-headline-sm leading-snug text-primary">
                   {article.title}
                 </h3>
-                <p className="mb-6 type-body-sm leading-relaxed text-on-surface-variant">
+                <p className="mb-4 type-body-sm leading-relaxed text-on-surface-variant">
                   {article.excerpt}
                 </p>
               </div>
@@ -279,7 +277,7 @@ export default async function HomePage() {
         title="Official Chambers Registry"
         description="Administrative communications may be directed through the details below. An inquiry does not create an advocate-client relationship."
       >
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
           <div className="space-y-5 sm:space-y-6 lg:col-span-5">
             <RegistryRow
               icon="location_on"
@@ -336,16 +334,13 @@ export default async function HomePage() {
         </div>
       </Section>
 
-      <Section className="bg-surface-container py-8 sm:py-12" containerClassName="">
-        <BciDisclaimerBox />
-      </Section>
     </>
   );
 }
 
 function StatutesBlock({ statutes }: { statutes: string }) {
   return (
-    <div className="mb-6">
+    <div className="mb-3">
       <span className="mb-1 block type-label-sm text-on-surface/70">
         Applicable Statutes (informational):
       </span>

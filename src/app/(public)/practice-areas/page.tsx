@@ -20,12 +20,12 @@ export default async function PracticeAreasHubPage() {
         title="Fields of Legal Practice"
         description="Educational catalogue of statutory subject areas."
       />
-      <Section className="bg-surface-container-low py-20">
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <Section className="bg-surface-container-low py-10 sm:py-12 lg:py-14">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {practiceAreas.map((area, index) => (
             <article
               key={area.slug}
-              className="flex flex-col justify-between rounded border border-outline-variant/40 bg-surface-container-lowest p-8"
+              className="flex h-full flex-col justify-between rounded border border-outline-variant/40 bg-surface-container-lowest p-5 sm:p-6"
             >
               <div>
                 <span className="mb-3 block type-label-sm tracking-wider text-secondary">

@@ -16,8 +16,8 @@ export async function SiteFooter() {
 
   return (
     <footer className="mt-auto w-full border-t border-outline-variant/40 bg-primary text-on-primary">
-      <div className="container-site py-10 pb-12 sm:py-12 sm:pb-14 lg:py-14 lg:pb-16">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+      <div className="container-site py-10 pb-24 sm:py-12 sm:pb-16 lg:pb-14">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <NkaLogo
               inverted
@@ -35,7 +35,7 @@ export async function SiteFooter() {
             <SocialLinks className="mt-5 [&_p]:text-secondary-fixed [&_a]:text-inverse-on-surface/85" />
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-2">
             <h2 className="mb-4 type-label-sm uppercase tracking-widest text-secondary-fixed">
               Navigate
             </h2>
@@ -81,7 +81,7 @@ export async function SiteFooter() {
             </nav>
           </div>
 
-          <div className="lg:col-span-2">
+          <div className="sm:col-span-2 lg:col-span-3">
             <h2 className="mb-4 type-label-sm uppercase tracking-widest text-secondary-fixed">
               Chambers
             </h2>
@@ -144,7 +144,7 @@ export async function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-10 rounded border border-outline-variant/30 bg-primary-container/70 p-4 sm:p-5">
+        <div className="mt-8 rounded border border-outline-variant/30 bg-primary-container/70 p-4 sm:p-5">
           <p className="type-label-sm uppercase tracking-widest text-secondary-fixed">
             BCI Rule 36 notice
           </p>
@@ -156,7 +156,7 @@ export async function SiteFooter() {
           </p>
         </div>
 
-        <div className="mt-8 flex flex-col gap-3 border-t border-outline-variant/25 pt-6 pb-2 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col gap-3 border-t border-outline-variant/25 pt-5 pr-16 sm:flex-row sm:items-center sm:justify-between">
           <p className="break-words type-body-sm leading-relaxed text-inverse-on-surface/70">
             © {siteConfig.copyrightYear} {siteConfig.practiceName}. {siteConfig.advocateName},{" "}
             {siteConfig.principalTitle}.

@@ -16,14 +16,14 @@ export function Section({
   title,
   description,
   children,
-  className = "py-12 sm:py-16 lg:py-20 bg-surface",
+  className = "py-10 sm:py-12 lg:py-14 bg-surface",
   containerClassName = "",
 }: SectionProps) {
   return (
     <section id={id} className={`w-full ${className}`}>
       <div className={`container-site ${containerClassName}`}>
         {(eyebrow || title || description) && (
-          <div className="mb-8 max-w-2xl sm:mb-12">
+          <div className="mb-6 max-w-2xl sm:mb-8">
             {eyebrow && (
               <span className="mb-2 block type-label-sm uppercase tracking-widest text-secondary">
                 {eyebrow}

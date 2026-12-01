@@ -22,7 +22,7 @@ export default async function LawUpdatesPage() {
       />
       <Section>
         {published.length === 0 ? (
-          <div className="rounded border border-outline-variant/40 bg-surface-container-lowest p-6 sm:p-8">
+          <div className="rounded border border-outline-variant/40 bg-surface-container-lowest p-5 sm:p-6">
             <h2 className="type-headline-sm text-primary">No updates published yet</h2>
             <p className="mt-3 type-body-md text-on-surface-variant">
               Published updates will appear here with a date and a source

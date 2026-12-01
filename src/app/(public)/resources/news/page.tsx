@@ -21,7 +21,7 @@ export default async function LegalNewsPage() {
       />
       <Section>
         {news.length === 0 ? (
-          <div className="rounded border border-outline-variant/40 bg-surface-container-lowest p-6 sm:p-8">
+          <div className="rounded border border-outline-variant/40 bg-surface-container-lowest p-5 sm:p-6">
             <h2 className="type-headline-sm text-primary">No news items published</h2>
             <p className="mt-3 max-w-2xl type-body-md text-on-surface-variant">
               Summaries of public legal developments will appear here when they

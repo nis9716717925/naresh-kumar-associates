@@ -49,7 +49,7 @@ async function PracticeAreaBody({ params }: Props) {
         description={area.summary}
       />
       <Section>
-        <div className="grid gap-8 lg:grid-cols-3">
+        <div className="grid gap-4 lg:grid-cols-3 lg:gap-6">
           <div className="space-y-6 lg:col-span-2">
             <ProseSection title="Statutory scope (informational)">
               <p>
@@ -96,7 +96,7 @@ async function PracticeAreaBody({ params }: Props) {
             </ul>
           </aside>
         </div>
-        <div className="mt-10 flex flex-wrap gap-4">
+        <div className="mt-6 flex flex-wrap gap-3">
           <Button href="/practice-areas" variant="ghost">
             All practice areas
           </Button>

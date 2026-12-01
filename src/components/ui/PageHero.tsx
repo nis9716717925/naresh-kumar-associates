@@ -5,6 +5,7 @@ type PageHeroProps = {
   title: string;
   description?: string;
   children?: ReactNode;
+  media?: ReactNode;
   withImage?: boolean;
   compact?: boolean;
 };
@@ -14,24 +15,34 @@ export function PageHero({
   title,
   description,
   children,
+  media,
   withImage = false,
   compact = false,
 }: PageHeroProps) {
   if (withImage) {
     return (
-      <section className="relative flex min-h-[360px] w-full items-center overflow-hidden border-b border-outline-variant/30 bg-primary sm:min-h-[420px] lg:min-h-[520px]">
+      <section className="relative flex w-full items-center overflow-hidden border-b border-outline-variant/30 bg-primary">
         <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,#1a2744_0%,#04122e_58%)]" aria-hidden>
           <div className="absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l from-[#8b7355]/25 to-transparent" />
         </div>
-        <div className="container-site relative z-10 py-10 sm:py-14 lg:py-16">
-          <HeroContent
-            eyebrow={eyebrow}
-            title={title}
-            description={description}
-            light
+        <div className="container-site relative z-10 py-8 sm:py-12 lg:py-14">
+          <div
+            className={
+              media
+                ? "grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-center lg:gap-14"
+                : undefined
+            }
           >
-            {children}
-          </HeroContent>
+            <HeroContent
+              eyebrow={eyebrow}
+              title={title}
+              description={description}
+              light
+            >
+              {children}
+            </HeroContent>
+            {media}
+          </div>
         </div>
       </section>
     );
@@ -39,7 +50,7 @@ export function PageHero({
 
   return (
     <section
-      className={`w-full border-b border-outline-variant/30 bg-surface-container-low ${compact ? "py-8 sm:py-12" : "py-10 sm:py-16"}`}
+      className={`w-full border-b border-outline-variant/30 bg-surface-container-low ${compact ? "py-7 sm:py-9" : "py-8 sm:py-11"}`}
     >
       <div className="container-site">
         <HeroContent

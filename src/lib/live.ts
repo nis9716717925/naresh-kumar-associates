@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { intendedDomain, intendedSiteUrl } from "@/lib/site";
+import { intendedDomain, intendedSiteUrl, siteConfig as staticSite } from "@/lib/site";
 import { readContent, type SiteContent } from "@/lib/content-store";
 
 function digits(value: string) {
@@ -33,6 +33,9 @@ export const getLive = cache(async () => {
     url: siteUrl,
     domain: intendedDomain,
     ...profile,
+    proprietorLabel: staticSite.proprietorLabel,
+    portraitSrc: staticSite.portraitSrc,
+    portraitAlt: staticSite.portraitAlt,
     mobileTel: toTel(profile.mobile),
     additionalMobileTel: toTel(profile.additionalMobile),
     officePhoneTel: toTel(profile.officePhone),

@@ -47,6 +47,10 @@ export const siteConfig = {
   logoInitials: "NKA",
   advocateName: "Naresh Kumar",
   principalTitle: "Advocate",
+  proprietorLabel: "Proprietor",
+  portraitSrc: "/images/naresh-kumar-portrait.jpg",
+  portraitAlt:
+    "Advocate Naresh Kumar, proprietor of Naresh Kumar & Associates",
   barEnrolment: "D/327/96",
   barCouncil: "Bar Council of Delhi",
   barAssociations: [

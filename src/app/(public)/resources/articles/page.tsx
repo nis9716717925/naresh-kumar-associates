@@ -20,12 +20,12 @@ export default async function ArticlesIndexPage() {
         title="Legal Articles"
         description="Educational notes on selected legal topics. Not legal advice."
       />
-      <Section className="bg-surface-container-low py-20">
-        <div className="grid gap-6 md:grid-cols-3">
+      <Section className="bg-surface-container-low py-10 sm:py-12 lg:py-14">
+        <div className="grid gap-4 md:grid-cols-3">
           {articles.map((article) => (
             <article
               key={article.slug}
-              className="rounded border border-outline-variant/40 bg-surface-container-lowest p-6"
+              className="flex h-full flex-col rounded border border-outline-variant/40 bg-surface-container-lowest p-5 sm:p-6"
             >
               <div className="mb-3 flex justify-between text-xs text-on-surface-variant">
                 <span className="type-label-sm text-secondary">{article.category}</span>

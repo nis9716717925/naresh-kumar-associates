@@ -199,10 +199,10 @@ export function EnquiryForm() {
           <label className="mb-1 block type-label-sm text-primary" htmlFor={`${formId}-phone`}>
             Phone Number *
           </label>
-          <div className="flex gap-2">
+          <div className="flex flex-col gap-2 sm:flex-row">
             <select
               aria-label="Country code"
-              className="w-[9.5rem] shrink-0 rounded border border-outline-variant/50 bg-surface p-2.5 text-sm text-on-surface focus:border-secondary focus:ring-0"
+              className="w-full shrink-0 rounded border border-outline-variant/50 bg-surface p-2.5 text-base text-on-surface focus:border-secondary focus:ring-0 sm:w-[9.5rem] sm:text-sm"
               value={form.countryCode}
               onChange={(e) => setForm({ ...form, countryCode: e.target.value })}
             >
@@ -216,7 +216,7 @@ export function EnquiryForm() {
             {form.countryCode === "other" && (
               <input
                 aria-label="Country calling code"
-                className="w-20 shrink-0 rounded border border-outline-variant/50 bg-surface p-2.5 text-sm text-on-surface focus:border-secondary focus:ring-0"
+                className="w-full shrink-0 rounded border border-outline-variant/50 bg-surface p-2.5 text-base text-on-surface focus:border-secondary focus:ring-0 sm:w-20 sm:text-sm"
                 value={form.customCountryCode}
                 onChange={(e) =>
                   setForm({ ...form, customCountryCode: e.target.value })
@@ -227,7 +227,7 @@ export function EnquiryForm() {
             <input
               id={`${formId}-phone`}
               type="tel"
-              className={inputClass}
+              className={`${inputClass} sm:flex-1`}
               value={form.phoneNumber}
               onChange={(e) => setForm({ ...form, phoneNumber: e.target.value })}
               autoComplete="tel-national"

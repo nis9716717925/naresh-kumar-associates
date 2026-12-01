@@ -66,10 +66,10 @@ export function SiteHeader({
               <Link
                 key={item.href}
                 href={item.href}
-                className={`whitespace-nowrap type-label-md transition-colors ${
+                className={`whitespace-nowrap border-b pb-0.5 type-label-md transition-colors ${
                   active
-                    ? "border-b border-secondary pb-1 text-primary"
-                    : "text-on-surface-variant hover:text-primary"
+                    ? "border-secondary text-primary"
+                    : "border-transparent text-on-surface-variant hover:text-primary"
                 }`}
               >
                 {item.label}
