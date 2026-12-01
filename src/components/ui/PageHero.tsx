@@ -25,11 +25,11 @@ export function PageHero({
         <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,#1a2744_0%,#04122e_58%)]" aria-hidden>
           <div className="absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l from-[#8b7355]/25 to-transparent" />
         </div>
-        <div className="container-site relative z-10 py-8 sm:py-12 lg:py-14">
+        <div className="container-site relative z-10 py-10 sm:py-12 lg:py-14">
           <div
             className={
               media
-                ? "grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-center lg:gap-14"
+                ? "grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-14"
                 : undefined
             }
           >
@@ -38,6 +38,7 @@ export function PageHero({
               title={title}
               description={description}
               light
+              wide={!media}
             >
               {children}
             </HeroContent>
@@ -71,7 +72,8 @@ function HeroContent({
   description,
   children,
   light = false,
-}: PageHeroProps & { light?: boolean }) {
+  wide = false,
+}: PageHeroProps & { light?: boolean; wide?: boolean }) {
   const titleClass = light
     ? "type-headline-xl text-surface"
     : "type-headline-lg text-primary";
@@ -80,7 +82,7 @@ function HeroContent({
     : "type-body-md text-on-surface-variant";
 
   return (
-    <div className="max-w-3xl">
+    <div className={wide ? "max-w-none" : "max-w-3xl"}>
       {eyebrow && (
         <span
           className={`mb-2 block type-label-sm uppercase tracking-widest sm:mb-3 ${light ? "text-secondary-fixed" : "text-secondary"}`}
@@ -92,7 +94,7 @@ function HeroContent({
         {title}
       </h1>
       {description && (
-        <p className={`mb-5 max-w-2xl leading-relaxed sm:mb-6 ${descClass}`}>
+        <p className={`mb-5 max-w-3xl leading-relaxed sm:mb-6 ${descClass}`}>
           {description}
         </p>
       )}

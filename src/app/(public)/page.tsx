@@ -27,17 +27,8 @@ export default async function HomePage() {
     <>
       <PageHero
         withImage
-        eyebrow="Regulated informational portal under Rule 36"
         title={`${siteConfig.practiceName}`}
         description={`${siteConfig.professionalDescriptor} · ${siteConfig.practiceStructure}. ${siteConfig.yearsOfPracticeLabel}. Informational material regarding litigation forums and professional standing. This portal does not solicit work.`}
-        media={
-          <AdvocatePortrait
-            tone="light"
-            priority
-            className="order-first mx-auto w-full max-w-60 sm:max-w-72 lg:order-none lg:mx-0 lg:max-w-none"
-            sizes="(min-width: 1024px) 288px, 256px"
-          />
-        }
       >
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
           <Button href="/practice-areas" variant="surface" className="w-full sm:w-auto">
@@ -171,6 +162,9 @@ export default async function HomePage() {
         title="Academic Background & Professional Standing"
         description="Academic qualifications, enrolment, and professional standing."
       >
+        <div className="grid items-start gap-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-10">
+          <AdvocatePortrait className="mx-auto w-full max-w-xs sm:max-w-sm lg:mx-0 lg:max-w-none" />
+          <div>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {[
             {
@@ -222,6 +216,8 @@ export default async function HomePage() {
           <Button href="/profile" variant="ghost" className="w-full sm:w-auto">
             View profile
           </Button>
+        </div>
+          </div>
         </div>
       </Section>
 
