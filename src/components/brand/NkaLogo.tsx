@@ -1,6 +1,5 @@
+import Image from "next/image";
 import Link from "next/link";
-import { siteConfig } from "@/lib/site";
-import { NkaMark } from "@/components/brand/NkaMark";
 
 type NkaLogoProps = {
   href?: string;
@@ -12,52 +11,38 @@ type NkaLogoProps = {
   descriptor?: string;
 };
 
-/**
- * Brand mark for Naresh Kumar & Associates.
- * Uses an inline SVG monogram so the logo still renders if /public assets
- * are missing from a Hostinger build. Replace NkaMark when the client
- * supplies final approved artwork.
- */
 export function NkaLogo({
   href = "/",
   className = "",
-  showText = true,
   inverted = false,
-  practiceName = siteConfig.practiceName,
-  descriptor = siteConfig.professionalDescriptor,
 }: NkaLogoProps) {
-  const content = (
+  const image = (
+    <Image
+      src="/images/logo-youradvocates.png"
+      alt="YourAdvocates.in — Advocates & Solicitors"
+      width={1000}
+      height={268}
+      priority={!inverted}
+      className="h-10 w-auto max-w-full sm:h-14"
+    />
+  );
+
+  const content = inverted ? (
     <span
-      className={`inline-flex max-w-full min-w-0 items-center gap-2 sm:gap-2.5 ${className}`}
+      className={`inline-flex max-w-full rounded-md bg-[#fbf9f6] px-3 py-2 ${className}`}
     >
-      <NkaMark />
-      {showText && (
-        <span className="min-w-0 overflow-hidden">
-          <span
-            className={`block truncate font-[family-name:var(--font-headline)] text-[0.95rem] leading-5 tracking-tight sm:text-[1.35rem] sm:leading-7 ${
-              inverted ? "text-surface" : "text-primary"
-            }`}
-          >
-            {practiceName}
-          </span>
-          <span
-            className={`mt-0.5 block truncate type-label-sm uppercase tracking-widest ${
-              inverted ? "text-secondary-fixed" : "text-secondary"
-            }`}
-          >
-            {descriptor}
-          </span>
-        </span>
-      )}
+      {image}
     </span>
+  ) : (
+    <span className={`inline-flex max-w-full min-w-0 ${className}`}>{image}</span>
   );
 
   if (!href) return content;
   return (
     <Link
       href={href}
-      className="inline-flex max-w-full min-w-0 items-center transition-opacity hover:opacity-90"
-      aria-label={practiceName}
+      className="inline-flex max-w-[calc(100%-0.25rem)] min-w-0 items-center transition-opacity hover:opacity-90"
+      aria-label="YourAdvocates.in"
     >
       {content}
     </Link>
