@@ -27,15 +27,15 @@ export default async function HomePage() {
     <>
       <PageHero
         withImage
-        title={`${siteConfig.practiceName}`}
-        description={`${siteConfig.professionalDescriptor} · ${siteConfig.practiceStructure}. ${siteConfig.yearsOfPracticeLabel}. Informational material regarding litigation forums and professional standing. This portal does not solicit work.`}
+        title="Naresh Kumar & Associates Advocates and Solicitors"
+        description="Naresh Kumar & Associates – Principal advocate with 30+ years experience since 1996. Expert in civil & criminal matters at All Delhi Courts."
       >
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
           <Button href="/practice-areas" variant="surface" className="w-full sm:w-auto">
-            Review Practice Focus
+            About
           </Button>
           <Button href="/profile" variant="outline" className="w-full sm:w-auto">
-            Chamber Overview
+            Contact Us
           </Button>
         </div>
         <div className="flex flex-col gap-2.5 border-t border-outline/30 pt-5 type-body-sm text-surface-container-high/80 sm:flex-row sm:flex-wrap sm:gap-x-8 sm:gap-y-2">
